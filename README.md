@@ -5,7 +5,7 @@
 ## Core Features
 
 - **Full-Screen Photo Home Screen (Zero Scrolling)**
-  - Four large, high-contrast family photograph tiles (`Dhee`, `Puttar`, `Bhen`, `Bhira` placeholders until configured).
+  - Four large, high-contrast family photograph tiles (`Dhee(Daughter)`, `Puttar(Son)`, `Bhen(Sister)`, `Bhira(Brother)` placeholders until configured).
   - One large **Call Me** button (`Mainu Phone Karo`).
   - One large **Microphone** button (`Bolo (Awaz)`).
   - Discreet **Family Settings** access protected by a continuous **5-second long press** on the subtle top-right settings icon.
