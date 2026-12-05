@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sada Phone: a phone grandparents can just talk to</title>
+<meta name="description" content="Sada Phone is an Android app for elders. Say who to call in your own words, or tap a photo. Works fully offline. Download the APK.">
+<meta name="theme-color" content="#1565C0">
+<meta property="og:title" content="Sada Phone">
+<meta property="og:description" content="Voice and photo calling for elders. Fully offline. Download the Android APK.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%231565C0'/%3E%3Ccircle cx='54' cy='54' r='30' fill='%23fff'/%3E%3Cpath fill='%231565C0' d='M43.5,67.5C46.8,70.8 51.5,73.2 56.5,73.5C60.2,73.7 63.8,72.4 66.5,69.8L69.2,67.1C70.1,66.2 70.1,64.8 69.2,63.9L63.6,58.3C62.7,57.4 61.3,57.4 60.4,58.3L58.4,60.3C54.5,58.3 51.3,55.1 49.3,51.2L51.3,49.2C52.2,48.3 52.2,46.9 51.3,46L45.7,40.4C44.8,39.5 43.4,39.5 42.5,40.4L39.8,43.1C37.2,45.8 35.9,49.4 36.1,53.1C36.4,58.1 38.8,62.8 42.1,66.1Z'/%3E%3Cpath fill='%23FF5252' d='M54,39C52.5,37 49.5,36.5 47.5,38.5C45.5,40.5 45.5,43.5 47.5,45.5L54,52L60.5,45.5C62.5,43.5 62.5,40.5 60.5,38.5C58.5,36.5 55.5,37 54,39Z'/%3E%3C/svg%3E">
+
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Nastaliq Urdu";font-weight:400 700;font-style:normal;font-display:swap;src:url("fonts/noto-nastaliq-urdu.woff2") format("woff2")}
+
+:root{
+  --blue:#1565C0;
+  --blue-dark:#0F4C95;
+  --navy:#0C2340;
+  --muted:#46586E;
+  --sky:#E6F0FB;
+  --paper:#F6F9FD;
+  --white:#FFFFFF;
+  --line:#CFDFF1;
+  --heart:#FF5252;
+  --max:1120px;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --urdu:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:var(--sans);font-size:1.125rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.ur{font-family:var(--urdu);line-height:2.1}
+
+/* header */
+header{padding:1.25rem 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand svg{width:42px;height:42px;display:block}
+.brand .ur{font-weight:400;color:var(--muted);font-size:1.05rem;margin-left:.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.7rem 1.5rem;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn-solid{background:var(--blue);color:#fff}
+.btn-solid:hover{background:var(--blue-dark)}
+.btn-light{background:#fff;color:var(--blue)}
+.btn-light:hover{background:var(--sky)}
+.btn-sm{min-height:44px;padding:.45rem 1.1rem}
+
+/* hero */
+.hero{padding:3.5rem 0 4.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+h1{font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 1.25rem;max-width:14ch}
+.lede{font-size:1.3rem;max-width:34rem;margin:0 0 2rem;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.meta{margin:0;color:var(--muted);font-size:1rem}
+
+/* voice demo */
+.demo{margin:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.75rem;box-shadow:0 18px 40px -22px rgba(21,101,192,.45)}
+.turn{margin:0 0 1.25rem}
+.who{display:block;font-size:.95rem;color:var(--muted);margin-bottom:.2rem}
+.say{display:flex;align-items:center;gap:1rem}
+.say .ur{font-size:2rem;color:var(--navy);margin:0}
+.wave{display:flex;align-items:center;gap:4px;height:34px;flex:none}
+.wave i{display:block;width:5px;border-radius:3px;background:var(--blue);height:10px;transform-origin:center}
+.ask{background:var(--sky);border-radius:18px;padding:1.1rem 1.25rem .9rem;margin:0 0 1.25rem}
+.ask .ur{display:block;font-size:1.75rem;margin:0}
+.ask .gloss{display:block;color:var(--muted);font-size:1rem}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
+.choice{display:flex;align-items:center;justify-content:center;border-radius:14px;min-height:64px;font-size:1.2rem;padding:.2rem .5rem;text-align:center}
+.choice.yes{background:var(--blue);color:#fff}
+.choice.no{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.glossrow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.4rem 0 0;color:var(--muted);font-size:.95rem;text-align:center}
+.demo figcaption{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .wave i{animation:talk 1.1s ease-in-out 3 both}
+  .wave i:nth-child(2){animation-delay:.12s}
+  .wave i:nth-child(3){animation-delay:.24s}
+  .wave i:nth-child(4){animation-delay:.36s}
+  .wave i:nth-child(5){animation-delay:.48s}
+  @keyframes talk{0%,100%{height:10px}50%{height:32px}}
+}
+
+/* sections */
+section{padding:4.5rem 0}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 1rem}
+.split{display:grid;grid-template-columns:.8fr 1.6fr;gap:3.5rem}
+.split>div:first-child p{color:var(--muted);max-width:26rem;margin:0}
+.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2.75rem 3rem}
+.features h3{font-size:1.25rem;line-height:1.3;margin:0 0 .4rem}
+.features p{margin:0;color:var(--muted)}
+.iu{display:inline-block;font-size:1.1em;line-height:1.5;color:var(--navy);vertical-align:baseline}
+.features .block,.steps .block{display:block;font-size:1.35rem;line-height:1.9;color:var(--navy);margin:.35rem 0 .2rem}
+
+.how{background:var(--sky)}
+.steps{list-style:none;counter-reset:s;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.75rem}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:1rem}
+.steps h3{font-size:1.2rem;margin:0 0 .4rem;line-height:1.3}
+.steps p{margin:0;color:var(--muted);font-size:1.02rem}
+
+.download{background:var(--blue);color:#fff}
+.download .split{align-items:start}
+.download h2{color:#fff}
+.download .split>div:first-child p{color:#DCE9F9}
+.download .btn{margin-top:1.75rem}
+.facts{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.9rem 2rem}
+.facts dt{color:#BCD4F2}
+.facts dd{margin:0}
+.facts code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;word-break:break-all;background:rgba(255,255,255,.12);padding:.35rem .5rem;border-radius:8px;display:block}
+.install{margin:2.5rem 0 0;padding:1.5rem;border-radius:18px;background:rgba(255,255,255,.1)}
+.install h3{margin:0 0 .5rem;font-size:1.15rem}
+.install ol{margin:0;padding-left:1.25rem}
+.install li{margin:.3rem 0;color:#EAF2FC}
+
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+
+@media (max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:2.25rem}
+  .hero{padding:2rem 0 3rem}
+  .steps{grid-template-columns:1fr 1fr}
+  section{padding:3.25rem 0}
+}
+@media (max-width:620px){
+  body{font-size:1.0625rem}
+  .features{grid-template-columns:1fr;gap:2rem}
+  .steps{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr;gap:.15rem}
+  .facts dd{margin-bottom:.9rem}
+  .brand .ur{display:none}
+  .demo{padding:1.25rem}
+  .say .ur{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sada Phone home">
+      <svg viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24" fill="#1565C0"/>
+        <circle cx="54" cy="54" r="38" fill="#fff" opacity=".1"/>
+        <circle cx="54" cy="54" r="28" fill="#fff"/>
+        <path fill="#1565C0" d="M43.5,67.5C46.8,70.8 51.5,73.2 56.5,73.5C60.2,73.7 63.8,72.4 66.5,69.8L69.2,67.1C70.1,66.2 70.1,64.8 69.2,63.9L63.6,58.3C62.7,57.4 61.3,57.4 60.4,58.3L58.4,60.3C54.5,58.3 51.3,55.1 49.3,51.2L51.3,49.2C52.2,48.3 52.2,46.9 51.3,46L45.7,40.4C44.8,39.5 43.4,39.5 42.5,40.4L39.8,43.1C37.2,45.8 35.9,49.4 36.1,53.1C36.4,58.1 38.8,62.8 42.1,66.1Z"/>
+        <path fill="#FF5252" d="M54,39C52.5,37 49.5,36.5 47.5,38.5C45.5,40.5 45.5,43.5 47.5,45.5L54,52L60.5,45.5C62.5,43.5 62.5,40.5 60.5,38.5C58.5,36.5 55.5,37 54,39Z"/>
+      </svg>
+      <span>Sada Phone</span>
+      <span class="ur" lang="ur" dir="rtl">سادہ فون</span>
+    </a>
+    <a class="btn btn-solid btn-sm" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>A phone grandparents can just talk to.</h1>
+        <p class="lede">Sada Phone is an Android app for elders. Say who to call in your own words, or tap their photo. No internet needed.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="sada-phone.apk" download="SadaPhone.apk">Download the APK</a>
+          <p class="meta">Android 8.0 or newer &middot; 20.4 MB</p>
+        </div>
+      </div>
+
+      <figure class="demo" aria-label="Example of calling by voice">
+        <p class="turn">
+          <span class="who">Grandma says</span>
+          <span class="say">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="ur" lang="ur" dir="rtl">دھی نوں فون لا</span>
+          </span>
+        </p>
+        <div class="ask">
+          <span class="who">The phone asks, out loud</span>
+          <span class="ur" lang="ur" dir="rtl">دھی نوں فون کراں؟</span>
+          <span class="gloss">Call daughter?</span>
+        </div>
+        <div class="choices" aria-hidden="true">
+          <span class="choice yes ur" lang="ur" dir="rtl">ہاں، فون ملائیں</span>
+          <span class="choice no ur" lang="ur" dir="rtl">نہیں، بند کریں</span>
+        </div>
+        <div class="glossrow" aria-hidden="true"><span>Yes, call</span><span>No, cancel</span></div>
+        <figcaption>An example of the voice flow, using phrases from the app.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap split">
+      <div>
+        <h2>What it does</h2>
+        <p>Everything is built around one job: getting an elder to the right family member with the fewest steps.</p>
+      </div>
+      <ul class="features">
+        <li>
+          <h3>Call by voice, in their own words</h3>
+          <p>For each relative, the elder records their own phrase three times, such as <span class="ur iu" lang="ur" dir="rtl">دھی نوں فون لا</span>. Later, the app recognises it and starts the call.</p>
+        </li>
+        <li>
+          <h3>Tap a photo to call</h3>
+          <p>Every relative gets a large photo. If the microphone is off or the room is noisy, tapping the photo still places the call.</p>
+        </li>
+        <li>
+          <h3>Asks before it dials</h3>
+          <p>The phone asks “Call daughter?” before dialing, with big Yes and No buttons. Family can record that question in their own voice, or a soft chime plays instead.</p>
+        </li>
+        <li>
+          <h3>“Call me” message</h3>
+          <p>One button prepares a ready-written text, “I’m fine, please call me”:<span class="ur block" lang="ur" dir="rtl">میں ٹھیک ہوں، مجھے فون کر لیں۔</span>It opens in the messaging app and is sent only after the elder confirms.</p>
+        </li>
+        <li>
+          <h3>Fully offline and private</h3>
+          <p>Voice matching runs on the phone itself. Recordings are stored only on that device, and the app doesn’t ask for internet access.</p>
+        </li>
+        <li>
+          <h3>Large text, Urdu throughout</h3>
+          <p>The whole interface is in Urdu Nastaliq. Text size can be set to small, medium or large.</p>
+        </li>
+        <li>
+          <h3>Settings that stay put</h3>
+          <p>The settings button must be pressed and held, and the family chooses how long. Voice sensitivity can be tuned if the phone mishears or ignores the elder.</p>
+        </li>
+        <li>
+          <h3>Forgiving when calls fail</h3>
+          <p>It asks for speakerphone on calls, and falls back to opening the dialer if direct calling isn’t allowed. Airplane mode, no SIM and no microphone each get a clear message in Urdu.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="setup">
+    <div class="wrap">
+      <h2>Set up in four steps</h2>
+      <p style="margin:0;color:var(--muted);max-width:36rem">A family member does this once, from the family settings screen.</p>
+      <ol class="steps">
+        <li>
+          <h3>Add family photos and numbers</h3>
+          <p>Choose a photo, a relationship such as <span class="ur iu" lang="ur" dir="rtl">دھی</span> or <span class="ur iu" lang="ur" dir="rtl">پتر</span>, and a phone number.</p>
+        </li>
+        <li>
+          <h3>Set up “Call me”</h3>
+          <p>Pick who receives the message. This can be a different number from the relatives’.</p>
+        </li>
+        <li>
+          <h3>Record the voice samples</h3>
+          <p>Ask the elder to say each phrase three times. Set the hold time and call options here too.</p>
+        </li>
+        <li>
+          <h3>Test it offline</h3>
+          <p>Use the built-in voice test to check that the phrases are recognised before handing the phone over.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap split">
+      <div>
+        <h2>Download for Android</h2>
+        <p>Install the APK directly on an Android phone. There’s nothing to sign up for.</p>
+        <a class="btn btn-light" href="sada-phone.apk" download="SadaPhone.apk">Download Sada Phone APK</a>
+      </div>
+      <div>
+        <dl class="facts">
+          <dt>Version</dt><dd>1.0.0 (debug build)</dd>
+          <dt>Size</dt><dd>20.4 MB</dd>
+          <dt>Needs</dt><dd>Android 8.0 or newer</dd>
+          <dt>Permissions</dt><dd>Microphone to hear voice commands. Phone to place calls. Audio settings to turn on the speaker.</dd>
+          <dt>SHA-256</dt><dd><code>9691534a85a23c6e75ae1e371057a65155ae6c6ff72a1fe42c4e4f59da50a16f</code></dd>
+        </dl>
+        <div class="install">
+          <h3>Installing from outside the Play Store</h3>
+          <ol>
+            <li>Open the downloaded file on your phone.</li>
+            <li>If Android asks, allow installs from your browser or Files app.</li>
+            <li>Open Sada Phone and allow the microphone and phone permissions.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sada Phone &middot; <span class="ur" lang="ur" dir="rtl">سادہ فون</span></span>
+    <span>A hackathon project.</span>
+  </div>
+</footer>
+
+</body>
+</html>
