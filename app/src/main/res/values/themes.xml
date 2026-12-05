@@ -1,0 +1,7 @@
+<resources>
+    <style name="Base.Theme.SaadaPhone" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/saada_soft_bg</item>
+    </style>
+
+    <style name="Theme.SaadaPhone" parent="Base.Theme.SaadaPhone" />
+</resources>
